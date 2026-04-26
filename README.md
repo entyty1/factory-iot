@@ -63,3 +63,14 @@ MIT
 3. Запустить Factory I/O, нажать Play
 4. Открыть http://localhost:1880 в браузере
 5. Работать
+
+Шаг 3 — Полезные команды для отладки
+В cmd из папки factory-iot:
+cmddocker compose ps              # статус контейнеров
+docker compose logs -f         # логи в реальном времени (Ctrl+C для выхода)
+docker compose logs mosquitto  # только Mosquitto
+docker compose logs nodered    # только Node-RED
+
+docker compose restart         # перезапустить оба
+docker compose down            # удалить контейнеры (данные в volumes остаются!)
+docker compose up -d           # снова поднять
