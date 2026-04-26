@@ -1,0 +1,18 @@
+# Mosquitto - данные и логи (генерируются при работе)
+mosquitto/data/
+mosquitto/log/
+
+# Node-RED - временные файлы
+nodered/data/.config*
+nodered/data/.flows.json.backup
+nodered/data/.sessions.json
+nodered/data/lib/
+nodered/data/node_modules/
+
+# Windows
+Thumbs.db
+*.tmp
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,1059 @@
+[
+    {
+        "id": "tab_factoryio",
+        "type": "tab",
+        "label": "Factory IO",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "76351c8155a60155",
+        "type": "tab",
+        "label": "Factory IoT Monitor",
+        "disabled": false,
+        "info": "MQTT → Node-RED → Modbus → Factory I/O\n\nИспользуйте inject слева для тестов.\nПрямой Modbus-тест внизу — обходит MQTT и пишет напрямую в Factory I/O."
+    },
+    {
+        "id": "c5c53650e1ff5b89",
+        "type": "modbus-client",
+        "name": "Factory IO_server",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "host.docker.internal",
+        "tcpPort": 502,
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": 9600,
+        "serialDatabits": 8,
+        "serialStopbits": 1,
+        "serialParity": "none",
+        "serialConnectionDelay": 100,
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": 1,
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "4c2b23e256994c07",
+        "type": "mqtt-broker",
+        "name": "Local Mosquitto",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "5",
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "78361c651e977270",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "d94d5a183d19c91d",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "ui_tab_factoryio",
+        "type": "ui_tab",
+        "name": "Factory IO",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "b237014096a7b783",
+        "type": "ui_group",
+        "name": "Default",
+        "tab": "d94d5a183d19c91d",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "ui_group_status",
+        "type": "ui_group",
+        "name": "Статус подключения",
+        "tab": "ui_tab_factoryio",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "b3d4d89f37ed4723",
+        "type": "ui-base",
+        "name": "dash",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": true
+    },
+    {
+        "id": "page-main",
+        "type": "ui-page",
+        "name": "Главная",
+        "ui": "b3d4d89f37ed4723",
+        "path": "/main",
+        "layout": "grid",
+        "theme": "theme-light",
+        "order": 1,
+        "className": "",
+        "disabled": false
+    },
+    {
+        "id": "506e0c7780e8a959",
+        "type": "ui-page",
+        "name": "Page Name",
+        "ui": "b3d4d89f37ed4723",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "fc6e11c2b4e76b9a",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": -1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "group-main",
+        "type": "ui-group",
+        "name": "Мониторинг температуры",
+        "page": "page-main",
+        "width": "12",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "c51f78133591a0b5",
+        "type": "ui-group",
+        "name": "Group Name",
+        "page": "506e0c7780e8a959",
+        "width": 6,
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "9e97acf20701cd85",
+        "type": "ui-group",
+        "name": "asdw",
+        "page": "506e0c7780e8a959",
+        "width": 6,
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "fa02ca2a4c9b9177",
+        "type": "ui-theme",
+        "name": "еруту",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094ce",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "fc6e11c2b4e76b9a",
+        "type": "ui-theme",
+        "name": "tempp",
+        "colors": {
+            "surface": "#f00000",
+            "primary": "#51b8e1",
+            "bgPage": "#ddfe95",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "inject_timer",
+        "type": "inject",
+        "z": "tab_factoryio",
+        "name": "Старт (каждые 2 сек)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.5,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "func_connected",
+        "type": "function",
+        "z": "tab_factoryio",
+        "name": "Статус: Подключено",
+        "func": "msg.payload = 'Подключено к Factory IO ✅';\nmsg.color = 'green';\nnode.status({fill:'green', shape:'dot', text:'Подключено'});\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 160,
+        "wires": [
+            [
+                "debug_status",
+                "ui_text_status"
+            ]
+        ]
+    },
+    {
+        "id": "catch_error",
+        "type": "catch",
+        "z": "tab_factoryio",
+        "name": "Ошибка подключения",
+        "scope": [
+            "modbus_read_node"
+        ],
+        "uncaught": false,
+        "x": 400,
+        "y": 280,
+        "wires": [
+            [
+                "func_disconnected"
+            ]
+        ]
+    },
+    {
+        "id": "func_disconnected",
+        "type": "function",
+        "z": "tab_factoryio",
+        "name": "Статус: Нет связи",
+        "func": "msg.payload = 'Нет связи с Factory IO ❌';\nmsg.color = 'red';\nnode.status({fill:'red', shape:'ring', text:'Нет связи'});\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 280,
+        "wires": [
+            [
+                "debug_status",
+                "ui_text_status"
+            ]
+        ]
+    },
+    {
+        "id": "debug_status",
+        "type": "debug",
+        "z": "tab_factoryio",
+        "name": "Статус в консоль",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 880,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "modbus_read_node",
+        "type": "modbus-read",
+        "z": "tab_factoryio",
+        "name": "Читать Factory IO",
+        "topic": "",
+        "showStatusActivities": true,
+        "logIOActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "1",
+        "dataType": "Coil",
+        "adr": "0",
+        "quantity": "1",
+        "rate": "2",
+        "rateUnit": "s",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "c5c53650e1ff5b89",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 410,
+        "y": 160,
+        "wires": [
+            [
+                "func_connected"
+            ],
+            [
+                "func_connected"
+            ]
+        ]
+    },
+    {
+        "id": "ui_text_status",
+        "type": "ui_text",
+        "z": "tab_factoryio",
+        "group": "ui_group_status",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "name": "Статус на дашборде",
+        "label": "Factory IO:",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "className": "",
+        "x": 900,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "86c35efd7e10ebfc",
+        "type": "inject",
+        "z": "76351c8155a60155",
+        "name": "TEST: Температура 1150°C",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "factory/kiln/temperature",
+        "payload": "{\"device_id\":\"test-01\",\"kiln_temp_c\":1150,\"phase\":\"firing\"}",
+        "payloadType": "str",
+        "x": 160,
+        "y": 80,
+        "wires": [
+            [
+                "2a3ff0ccbe66936a",
+                "aab644b31d4d7ff6"
+            ]
+        ]
+    },
+    {
+        "id": "c03f8aebd27c0f6a",
+        "type": "inject",
+        "z": "76351c8155a60155",
+        "name": "TEST: Давление 7.5 бар",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "factory/hydraulic/pressure",
+        "payload": "{\"device_id\":\"test-01\",\"pressure_bar\":7.5}",
+        "payloadType": "str",
+        "x": 150,
+        "y": 140,
+        "wires": [
+            [
+                "2a3ff0ccbe66936a",
+                "aab644b31d4d7ff6"
+            ]
+        ]
+    },
+    {
+        "id": "6ec57145d98ddb84",
+        "type": "inject",
+        "z": "76351c8155a60155",
+        "name": "TEST: Запуск станка",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "factory/machine/command",
+        "payload": "{\"command\":\"START\"}",
+        "payloadType": "str",
+        "x": 140,
+        "y": 200,
+        "wires": [
+            [
+                "2a3ff0ccbe66936a",
+                "aab644b31d4d7ff6"
+            ]
+        ]
+    },
+    {
+        "id": "57e638d1de138f72",
+        "type": "inject",
+        "z": "76351c8155a60155",
+        "name": "TEST: Стоп станка",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "factory/machine/command",
+        "payload": "{\"command\":\"STOP\"}",
+        "payloadType": "str",
+        "x": 130,
+        "y": 260,
+        "wires": [
+            [
+                "2a3ff0ccbe66936a",
+                "aab644b31d4d7ff6"
+            ]
+        ]
+    },
+    {
+        "id": "2c670f365cb208a6",
+        "type": "inject",
+        "z": "76351c8155a60155",
+        "name": "TEST: Пауза",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "factory/machine/command",
+        "payload": "{\"command\":\"PAUSE\"}",
+        "payloadType": "str",
+        "x": 120,
+        "y": 320,
+        "wires": [
+            [
+                "2a3ff0ccbe66936a",
+                "aab644b31d4d7ff6"
+            ]
+        ]
+    },
+    {
+        "id": "2a3ff0ccbe66936a",
+        "type": "debug",
+        "z": "76351c8155a60155",
+        "name": "1. ОТПРАВКА в MQTT",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "topic",
+        "statusType": "msg",
+        "x": 460,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "b76ebe9451cbadeb",
+        "type": "mqtt in",
+        "z": "76351c8155a60155",
+        "name": "MQTT IN: температура печи",
+        "topic": "factory/kiln/temperature",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "4c2b23e256994c07",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 460,
+        "wires": [
+            [
+                "8fb47e43476f194d",
+                "66d65ea266e5b821"
+            ]
+        ]
+    },
+    {
+        "id": "a31e8dbdfde65142",
+        "type": "mqtt in",
+        "z": "76351c8155a60155",
+        "name": "MQTT IN: давление",
+        "topic": "factory/hydraulic/pressure",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "4c2b23e256994c07",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 540,
+        "wires": [
+            [
+                "c05a74a19a482a2f",
+                "66d65ea266e5b821"
+            ]
+        ]
+    },
+    {
+        "id": "d3b6c42ecd2b6509",
+        "type": "mqtt in",
+        "z": "76351c8155a60155",
+        "name": "MQTT IN: команды станка",
+        "topic": "factory/machine/command",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "4c2b23e256994c07",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 620,
+        "wires": [
+            [
+                "1fe5b0ece45fd70b",
+                "66d65ea266e5b821"
+            ]
+        ]
+    },
+    {
+        "id": "66d65ea266e5b821",
+        "type": "debug",
+        "z": "76351c8155a60155",
+        "name": "2. ПОЛУЧЕНО из MQTT",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 470,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "8fb47e43476f194d",
+        "type": "function",
+        "z": "76351c8155a60155",
+        "name": "Маппинг температуры → HReg 0",
+        "func": "var t = msg.payload.kiln_temp_c;\nif (typeof t !== 'number') {\n    node.warn('Неверный формат температуры: ' + JSON.stringify(msg.payload));\n    return null;\n}\nvar v = Math.round(t * 10);\nif (v < 0) v = 0;\nif (v > 14000) v = 14000;\nnode.status({fill:'green', shape:'dot', text: t.toFixed(1) + ' °C'});\nmsg.payload = {\n    value: v,\n    fc: 6,\n    unitid: 1,\n    address: 0,\n    quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 460,
+        "wires": [
+            [
+                "95a59ba48e3f208c",
+                "69b5da4fc5853b4c"
+            ]
+        ]
+    },
+    {
+        "id": "c05a74a19a482a2f",
+        "type": "function",
+        "z": "76351c8155a60155",
+        "name": "Маппинг давления → HReg 1",
+        "func": "var p = msg.payload.pressure_bar;\nif (typeof p !== 'number') {\n    node.warn('Неверный формат давления: ' + JSON.stringify(msg.payload));\n    return null;\n}\nvar v = Math.round(p * 100);\nif (v < 0) v = 0;\nif (v > 1000) v = 1000;\nnode.status({fill:'green', shape:'dot', text: p.toFixed(2) + ' бар'});\nmsg.payload = {\n    value: v,\n    fc: 6,\n    unitid: 1,\n    address: 1,\n    quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 540,
+        "wires": [
+            [
+                "95a59ba48e3f208c",
+                "69b5da4fc5853b4c"
+            ]
+        ]
+    },
+    {
+        "id": "1fe5b0ece45fd70b",
+        "type": "function",
+        "z": "76351c8155a60155",
+        "name": "Команды → Coil 13/14/15",
+        "func": "var cmd = (msg.payload.command || '').toUpperCase();\nvar address, value;\nswitch (cmd) {\n    case 'START':  address = 13; value = true;  break;\n    case 'STOP':   address = 13; value = false; break;\n    case 'START3':  address = 1; value = true;  break;\n    case 'STOP3':   address = 1; value = false; break;\n    case 'PAUSE':  address = 14; value = true;  break;\n    case 'RESET':  address = 15; value = true;  break;\n    default:\n        node.warn('Неизвестная команда: ' + cmd);\n        return null;\n}\nnode.status({fill:'blue', shape:'dot', text: cmd + ' → Coil ' + address});\nmsg.payload = {\n    value: value,\n    fc: 5,\n    unitid: 1,\n    address: address,\n    quantity: 1\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 620,
+        "wires": [
+            [
+                "95a59ba48e3f208c",
+                "69b5da4fc5853b4c"
+            ]
+        ]
+    },
+    {
+        "id": "69b5da4fc5853b4c",
+        "type": "debug",
+        "z": "76351c8155a60155",
+        "name": "3. КОМАНДА Modbus",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 800,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "95a59ba48e3f208c",
+        "type": "modbus-flex-write",
+        "z": "76351c8155a60155",
+        "name": "Запись в Factory I/O",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "server": "c5c53650e1ff5b89",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 800,
+        "y": 540,
+        "wires": [
+            [
+                "56d41740c5306bc5"
+            ],
+            [
+                "0d35f19605f63463"
+            ]
+        ]
+    },
+    {
+        "id": "56d41740c5306bc5",
+        "type": "debug",
+        "z": "76351c8155a60155",
+        "name": "4. РЕЗУЛЬТАТ Modbus",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 1050,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "0d35f19605f63463",
+        "type": "debug",
+        "z": "76351c8155a60155",
+        "name": "ОШИБКА Modbus",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 1030,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "3111df00475f99fe",
+        "type": "inject",
+        "z": "76351c8155a60155",
+        "name": "ПРЯМОЙ ТЕСТ: Modbus Coil 13 = TRUE",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"value\":true,\"fc\":5,\"unitid\":1,\"address\":13,\"quantity\":1}",
+        "payloadType": "json",
+        "x": 200,
+        "y": 860,
+        "wires": [
+            [
+                "95a59ba48e3f208c",
+                "42cb701542fa60b3"
+            ]
+        ]
+    },
+    {
+        "id": "4514b927b2adef88",
+        "type": "inject",
+        "z": "76351c8155a60155",
+        "name": "ПРЯМОЙ ТЕСТ: Modbus Coil 13 = FALSE",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"value\":false,\"fc\":5,\"unitid\":1,\"address\":13,\"quantity\":1}",
+        "payloadType": "json",
+        "x": 210,
+        "y": 920,
+        "wires": [
+            [
+                "95a59ba48e3f208c"
+            ]
+        ]
+    },
+    {
+        "id": "507012531af4737d",
+        "type": "inject",
+        "z": "76351c8155a60155",
+        "name": "ПРЯМОЙ ТЕСТ: HReg 0 = 11500",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"value\":11500,\"fc\":6,\"unitid\":1,\"address\":0,\"quantity\":1}",
+        "payloadType": "json",
+        "x": 200,
+        "y": 980,
+        "wires": [
+            [
+                "95a59ba48e3f208c"
+            ]
+        ]
+    },
+    {
+        "id": "aab644b31d4d7ff6",
+        "type": "mqtt out",
+        "z": "76351c8155a60155",
+        "name": "MQTT публикация (для теста)",
+        "topic": "",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "4c2b23e256994c07",
+        "x": 470,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "42cb701542fa60b3",
+        "type": "debug",
+        "z": "76351c8155a60155",
+        "name": "modbus pred",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "bf16cc1a6fa28450",
+        "type": "inject",
+        "z": "76351c8155a60155",
+        "name": "TEST: Запуск коил3",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "factory/machine/command",
+        "payload": "{\"command\":\"START3\"}",
+        "payloadType": "str",
+        "x": 150,
+        "y": 380,
+        "wires": [
+            [
+                "aab644b31d4d7ff6",
+                "2a3ff0ccbe66936a"
+            ]
+        ]
+    },
+    {
+        "id": "ec221d602a8d659c",
+        "type": "inject",
+        "z": "76351c8155a60155",
+        "name": "TEST: СТОП коли3",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "factory/machine/command",
+        "payload": "{\"command\":\"STOP3\"}",
+        "payloadType": "str",
+        "x": 150,
+        "y": 420,
+        "wires": [
+            [
+                "aab644b31d4d7ff6",
+                "2a3ff0ccbe66936a"
+            ]
+        ]
+    }
+]
