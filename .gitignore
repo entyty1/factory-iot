@@ -16,3 +16,32 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+
+# Wokwi
+wokwi/**/.cache/
+wokwi/**/build/
+wokwi/**/dependencies.lock
+
+# PlatformIO
+wokwi/**/.pio/
+wokwi/**/.pioenvs/
+wokwi/**/.piolibdeps/
+wokwi/**/.clang_complete
+wokwi/**/.gcc-flags.json
+
+# Бинарники Arduino/ESP
+wokwi/**/*.elf
+wokwi/**/*.bin
+wokwi/**/*.hex
+wokwi/**/*.uf2
+wokwi/**/*.map
+
+# VS Code (служебное)
+wokwi/**/.vscode/c_cpp_properties.json
+wokwi/**/.vscode/launch.json
+wokwi/**/.vscode/ipch/
+
+# Wi-Fi и MQTT credentials (если выносите в отдельный файл)
+wokwi/**/secrets.h
+wokwi/**/config.h

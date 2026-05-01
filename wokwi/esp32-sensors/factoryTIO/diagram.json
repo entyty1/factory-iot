@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "author": "entyty1",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn_start", "top": 250, "left": -150, "attrs": { "color": "green", "label": "START" } },
+    { "type": "wokwi-pushbutton", "id": "btn_stop",  "top": 250, "left":  100, "attrs": { "color": "blue",  "label": "STOP"  } }
+  ],
+  "connections": [
+    [ "btn_start:1.l", "esp:D18", "green", [] ],
+    [ "btn_start:2.l", "esp:GND.1", "black", [] ],
+
+    [ "btn_stop:1.l", "esp:D19", "blue", [] ],
+    [ "btn_stop:2.l", "esp:GND.1", "black", [] ]
+  ]
+}
